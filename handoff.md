@@ -13,7 +13,7 @@ Build a 100% offline, LAN-only computer vision pipeline on the Ubuntu server to 
 - **Host Server:** Ubuntu desktop/server (`rawatna`)
   - **GPU:** NVIDIA GeForce RTX 3080 (10,240 MiB VRAM), idle ~716 MiB used by GNOME/Firefox (~9.5 GB free).
   - **Driver / CUDA:** Driver `535.309.01`, CUDA ceiling `12.2`.
-  - **Python Env:** `/home/rawatna/venvs/vision` (`torch` + `torchvision` CUDA `cu121`, `ultralytics`, `opencv-python`). Verified `torch.cuda.is_available() == True`.
+  - **Python Env:** `/home/neo/venvs/vision` (`torch` + `torchvision` CUDA `cu121`, `ultralytics`, `opencv-python`). Verified `torch.cuda.is_available() == True`.
 
 ## Current Pipeline & Verification Status
 - **Refactored modular pipeline:** `pipelines/tv_proximity/` (replaces the earlier single-file `tv_proximity.py` prototype)
@@ -33,6 +33,6 @@ home-cv-lab/
 │   └── room_occupancy/
 ├── ingest/          # Threaded RTSP reader (latest-frame buffer + reconnect backoff)
 ├── common/          # YOLO/depth wrappers, config loader, local webhook/TTS alerts
-├── deploy/          # systemd unit files pointing to /home/rawatna/venvs/vision/bin/python
+├── deploy/          # systemd unit files pointing to /home/neo/venvs/vision/bin/python
 └── tests/           # Unit tests
 ```

@@ -17,7 +17,7 @@ venv/
 *.pt
 *.onnx
 *.engine
-tv_debug.jpg
+tv_debug*.jpg
 debug/
 
 # Local configs & secrets (keep *.example.* tracked)

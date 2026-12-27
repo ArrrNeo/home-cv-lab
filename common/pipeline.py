@@ -64,7 +64,12 @@ class PipelineRunner:
         """Request graceful loop shutdown."""
         self._stop_event.set()
 
-    def run(self, *, install_signal_handlers: bool = True) -> None:
+    def run(
+        self,
+        *,
+        install_signal_handlers: bool = True,
+        max_frames: int | None = None,
+    ) -> None:
         """Start ingest, run the paced pipeline loop until stopped, and clean up."""
         previous_handlers: dict[int, Any] = {}
         if install_signal_handlers and threading.current_thread() is threading.main_thread():
@@ -77,6 +82,7 @@ class PipelineRunner:
         self._reader.start()
 
         last_frame_id = -1
+        processed_frames = 0
         try:
             while not self._stop_event.is_set():
                 loop_start = self._clock()
@@ -94,6 +100,9 @@ class PipelineRunner:
                             self._pipeline.name,
                             packet.frame_id,
                         )
+                    processed_frames += 1
+                    if max_frames is not None and processed_frames >= max_frames:
+                        break
 
                 elapsed = self._clock() - loop_start
                 sleep_time = self._interval - elapsed

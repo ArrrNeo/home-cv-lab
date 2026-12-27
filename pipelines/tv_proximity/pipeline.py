@@ -140,12 +140,28 @@ class TVProximityPipeline(BasePipeline):
 
         self._close_since: float | None = None
         self._saved_debug = False
+        self._last_result: Any = None
 
     def on_start(self) -> None:
         self._detector.load()
 
+    def on_stop(self) -> None:
+        if (
+            not self._saved_debug
+            and self._config.debug_shot_path
+            and self._last_result is not None
+        ):
+            annotated = self._last_result.plot()
+            if annotated is not None and self._image_writer(self._config.debug_shot_path, annotated):
+                logger.info(
+                    "Saved fallback calibration frame (no TV detected) to %s",
+                    self._config.debug_shot_path,
+                )
+                self._saved_debug = True
+
     def process_frame(self, packet: FramePacket) -> TVProximityFrameState:
         result = self._detector.detect(packet.frame)
+        self._last_result = result
         min_dist_ft, tv_box, people = estimate_min_distance_ft(
             result.detections,
             tv_width_in=self._config.tv_width_in,

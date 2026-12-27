@@ -12,7 +12,7 @@ home-cv-lab/
 ├── pipelines/
 │   ├── tv_proximity/
 │   └── room_occupancy/
-├── deploy/          # systemd unit files pointing to /home/rawatna/venvs/vision/bin/python
+├── deploy/          # systemd unit files pointing to /home/neo/venvs/vision/bin/python
 └── tests/           # Unit tests (no camera or GPU required)
 ```
 
@@ -27,7 +27,7 @@ home-cv-lab/
 2. Run a pipeline using the vision virtual environment:
 
    ```bash
-   /home/rawatna/venvs/vision/bin/python -m pipelines.tv_proximity \
+   /home/neo/venvs/vision/bin/python -m pipelines.tv_proximity \
      --config configs/tv_proximity.toml
    ```
 

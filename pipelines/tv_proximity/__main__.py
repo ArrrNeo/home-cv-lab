@@ -23,6 +23,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Optional override path for the one-shot calibration debug image.",
     )
     parser.add_argument(
+        "--max-frames",
+        type=int,
+        default=None,
+        help="Optional maximum number of frames to process before exiting.",
+    )
+    parser.add_argument(
         "--log-level",
         default="INFO",
         help="Logging verbosity (DEBUG, INFO, WARNING, ERROR).",
@@ -40,7 +46,7 @@ def main(argv: list[str] | None = None) -> None:
         config = replace(config, debug_shot_path=args.debug_shot)
 
     runner = build_tv_proximity_runner(config)
-    runner.run()
+    runner.run(max_frames=args.max_frames)
 
 
 if __name__ == "__main__":

@@ -66,6 +66,19 @@ class PipelineRunnerTests(unittest.TestCase):
         self.assertEqual(len(pipeline.seen), 3)
         self.assertEqual(pipeline.seen, sorted(set(pipeline.seen)))
 
+    def test_runner_honors_max_frames(self) -> None:
+        reader = ThreadedRTSPReader(
+            RTSPConfig(url="rtsp://192.168.4.64/ch0"),
+            capture_factory=lambda _url: CountingCapture(),
+        )
+        pipeline = StopAfterNPipeline(limit=999)
+        runner = PipelineRunner(pipeline=pipeline, reader=reader, target_fps=100.0)
+
+        runner.run(install_signal_handlers=False, max_frames=4)
+
+        self.assertEqual(len(pipeline.seen), 4)
+        self.assertTrue(pipeline.stopped)
+
 
 if __name__ == "__main__":
     unittest.main()

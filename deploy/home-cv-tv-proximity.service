@@ -8,7 +8,7 @@ Type=simple
 WorkingDirectory=/home/neo/workspace/home-cv-lab
 EnvironmentFile=-/etc/home-cv-lab/env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/home/rawatna/venvs/vision/bin/python -m pipelines.tv_proximity --config /home/neo/workspace/home-cv-lab/configs/tv_proximity.toml
+ExecStart=/home/neo/venvs/vision/bin/python -m pipelines.tv_proximity --config /home/neo/workspace/home-cv-lab/configs/tv_proximity.toml
 Restart=on-failure
 RestartSec=5
 KillSignal=SIGTERM

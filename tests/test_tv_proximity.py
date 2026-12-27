@@ -113,6 +113,24 @@ class TVProximityTests(unittest.TestCase):
         self.assertEqual(len(rec.events), 1)
         self.assertEqual(rec.events[0].event_type, "too_close")
 
+    def test_fallback_debug_shot_saved_on_stop_when_no_tv_detected(self) -> None:
+        detector = SequenceDetector([DetectionResult([], raw=FakeRawPlot())])
+        written: list[tuple[str, Any]] = []
+        cfg = TVProximityConfig(
+            camera=RTSPConfig(url="rtsp://192.168.4.64/ch0"),
+            debug_shot_path="tv_debug_night.jpg",
+        )
+        pipeline = TVProximityPipeline(
+            cfg,
+            detector=detector,
+            dispatcher=AlertDispatcher([]),
+            image_writer=lambda path, img: written.append((path, img)) or True,
+        )
+        pipeline.process_frame(FramePacket(frame=None, timestamp=0.0, frame_id=1))
+        self.assertEqual(written, [])
+        pipeline.on_stop()
+        self.assertEqual(written, [("tv_debug_night.jpg", "annotated-image")])
+
 
 if __name__ == "__main__":
     unittest.main()
