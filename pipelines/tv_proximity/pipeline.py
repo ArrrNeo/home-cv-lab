@@ -29,7 +29,7 @@ class TVProximityConfig:
             model_path="yolo11n.pt",
             device=0,
             imgsz=960,
-            half=True,
+            quantize=16,
             conf_thresh=0.40,
             classes=(PERSON_CLASS_ID, TV_CLASS_ID),
         )

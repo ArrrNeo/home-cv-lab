@@ -83,7 +83,7 @@ class DetectorConfig:
     model_path: str = "yolo11n.pt"
     device: int | str = 0
     imgsz: int = 960
-    half: bool = True
+    quantize: int | str | None = 16
     conf_thresh: float = 0.40
     classes: tuple[int, ...] | None = None
 
@@ -91,11 +91,17 @@ class DetectorConfig:
     def from_dict(cls, data: dict[str, Any]) -> DetectorConfig:
         raw_classes = data.get("classes")
         classes = tuple(int(c) for c in raw_classes) if raw_classes is not None else None
+        if "quantize" in data:
+            quantize = data["quantize"]
+        elif "half" in data:
+            quantize = 16 if bool(data["half"]) else None
+        else:
+            quantize = 16
         return cls(
             model_path=str(data.get("model_path", "yolo11n.pt")),
             device=data.get("device", 0),
             imgsz=int(data.get("imgsz", 960)),
-            half=bool(data.get("half", True)),
+            quantize=quantize,
             conf_thresh=float(data.get("conf_thresh", 0.40)),
             classes=classes,
         )
@@ -133,11 +139,11 @@ class YOLODetector:
         from ultralytics import YOLO
 
         logger.info(
-            "Loading YOLO model %s (device=%s, imgsz=%d, half=%s)",
+            "Loading YOLO model %s (device=%s, imgsz=%d, quantize=%s)",
             self._config.model_path,
             self._config.device,
             self._config.imgsz,
-            self._config.half,
+            self._config.quantize,
         )
         self._model = YOLO(self._config.model_path)
 
@@ -149,10 +155,11 @@ class YOLODetector:
         kwargs: dict[str, Any] = {
             "device": self._config.device,
             "imgsz": self._config.imgsz,
-            "half": self._config.half,
             "conf": self._config.conf_thresh,
             "verbose": False,
         }
+        if self._config.quantize is not None:
+            kwargs["quantize"] = self._config.quantize
         if self._config.classes is not None:
             kwargs["classes"] = list(self._config.classes)
 

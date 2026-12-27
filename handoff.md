@@ -17,7 +17,7 @@ Build a 100% offline, LAN-only computer vision pipeline on the Ubuntu server to 
 
 ## Current Pipeline & Verification Status
 - **Refactored modular pipeline:** `pipelines/tv_proximity/` (replaces the earlier single-file `tv_proximity.py` prototype)
-  - Uses `yolo11n.pt` on `device=0` with `imgsz=960`, `half=True` (FP16), `target_fps = 5.0` (~5 checks/sec via threaded latest-frame reader), `conf_thresh = 0.40`, `min_tv_width_px = 120.0`, `tv_width_in = 66.0`, `min_safe_ft = 6.0`, `hold_seconds = 12.0`, `alert_cooldown_sec = 60.0`.
+  - Uses `yolo11n.pt` on `device=0` with `imgsz=960`, `quantize=16` (FP16), `target_fps = 5.0` (~5 checks/sec via threaded latest-frame reader), `conf_thresh = 0.40`, `min_tv_width_px = 120.0`, `tv_width_in = 66.0`, `min_safe_ft = 6.0`, `hold_seconds = 12.0`, `alert_cooldown_sec = 60.0`.
   - Filters COCO classes `0` (`person`) and `62` (`tv`).
   - Saves one-shot calibration image to `tv_debug.jpg` (configurable via `pipeline.debug_shot_path` or `--debug-shot`).
 - **Latest test result:**

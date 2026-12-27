@@ -11,7 +11,7 @@ reconnect_backoff_factor = 2.0
 model_path = "yolo11n.pt"
 device = 0
 imgsz = 640
-half = true
+quantize = 16
 conf_thresh = 0.45
 classes = [0]  # COCO: 0=person
 

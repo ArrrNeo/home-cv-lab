@@ -23,7 +23,7 @@ class RoomOccupancyConfig:
             model_path="yolo11n.pt",
             device=0,
             imgsz=640,
-            half=True,
+            quantize=16,
             conf_thresh=0.45,
             classes=(PERSON_CLASS_ID,),
         )
