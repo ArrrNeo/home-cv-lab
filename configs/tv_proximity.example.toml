@@ -22,7 +22,11 @@ tv_width_in = 66.0        # Actual physical TV width in inches
 min_tv_width_px = 120.0   # Ignore tiny false-positive TV detections
 min_safe_ft = 6.0         # Alert distance threshold in feet
 hold_seconds = 12.0       # Continuous duration before triggering alert
+grace_seconds = 1.5       # Brief detection-dropout tolerance before resetting hold timer
 debug_shot_path = "tv_debug.jpg"
+save_audit_shots = false  # Auto-enabled when running with --log-level DEBUG
+audit_dir = "debug/audit"
+max_audit_files = 200
 
 [alerts]
 cooldown_sec = 60.0

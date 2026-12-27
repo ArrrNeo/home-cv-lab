@@ -8,6 +8,7 @@ from pipelines.tv_proximity.pipeline import (
     TVProximityPipeline,
     build_tv_proximity_runner,
     estimate_min_distance_ft,
+    is_person_inside_tv,
 )
 
 __all__ = [
@@ -18,4 +19,5 @@ __all__ = [
     "TVProximityPipeline",
     "build_tv_proximity_runner",
     "estimate_min_distance_ft",
+    "is_person_inside_tv",
 ]

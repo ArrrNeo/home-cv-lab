@@ -7,6 +7,9 @@
 - [ ] **Real-world tape-measure calibration:** Verify the 6 ft threshold on the living room floor/rug with a live walk-test and update `configs/tv_proximity.toml`.
 
 ## Alerting & Pipelines
+- [ ] **Audit too-close snapshots (`debug/audit/`):** Collect and review timestamped `too_close_*.jpg` captures in `--log-level DEBUG` mode until alert accuracy reaches 100% (zero false positives).
+- [ ] **Optional kids-only rule:** Define person-height / bounding-box rules (calibrated against the TV/floor) if we want alerts/actions to trigger only for kids and ignore adults.
+- [ ] **Auto-pause TV action:** Once audited rules are verified, wire up local LAN TV pause automation (e.g., local Home Assistant / Hubitat webhook or direct LAN TV control) to automatically pause playback when someone stays too close.
 - [ ] **Configure local alert sink:** Enable a LAN-only webhook (e.g., Hubitat / Home Assistant) and/or local TTS announcement (`espeak-ng` / LAN speaker) in `configs/tv_proximity.toml`.
 - [ ] **Validate `room_occupancy` pipeline:** Tune `enter_hold_seconds` / `leave_hold_seconds` and add coat-rack exclusion before enabling in production.
 

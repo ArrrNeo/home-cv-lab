@@ -23,6 +23,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Optional override path for the one-shot calibration debug image.",
     )
     parser.add_argument(
+        "--audit-dir",
+        default=None,
+        help="Directory for timestamped too-close audit JPGs (enables audit saving; also auto-enabled with --log-level DEBUG).",
+    )
+    parser.add_argument(
         "--max-frames",
         type=int,
         default=None,
@@ -31,9 +36,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--log-level",
         default="INFO",
-        help="Logging verbosity (DEBUG, INFO, WARNING, ERROR).",
+        help="Logging verbosity (DEBUG, INFO, WARNING, ERROR). DEBUG auto-enables timestamped audit JPGs.",
     )
     return parser.parse_args(argv)
+
+
+def apply_cli_overrides(config: TVProximityConfig, args: argparse.Namespace) -> TVProximityConfig:
+    if args.debug_shot is not None:
+        config = replace(config, debug_shot_path=args.debug_shot)
+    if args.audit_dir is not None:
+        config = replace(config, save_audit_shots=True, audit_dir=args.audit_dir)
+    elif str(args.log_level).upper() == "DEBUG":
+        config = replace(config, save_audit_shots=True)
+    return config
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -41,9 +56,7 @@ def main(argv: list[str] | None = None) -> None:
     configure_logging(args.log_level)
 
     raw_cfg = load_config(args.config)
-    config = TVProximityConfig.from_dict(raw_cfg)
-    if args.debug_shot is not None:
-        config = replace(config, debug_shot_path=args.debug_shot)
+    config = apply_cli_overrides(TVProximityConfig.from_dict(raw_cfg), args)
 
     runner = build_tv_proximity_runner(config)
     runner.run(max_frames=args.max_frames)
