@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "home-cv-lab"
+version = "0.1.0"
+description = "100% offline, LAN-only computer vision pipelines for local RTSP cameras"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "opencv-python",
+    "ultralytics",
+]
+
+[project.optional-dependencies]
+yaml = [
+    "PyYAML",
+]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["common*", "ingest*", "pipelines*"]

@@ -1,0 +1,18 @@
+[Unit]
+Description=home-cv-lab Room Occupancy Pipeline
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/neo/workspace/home-cv-lab
+EnvironmentFile=-/etc/home-cv-lab/env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/rawatna/venvs/vision/bin/python -m pipelines.room_occupancy --config /home/neo/workspace/home-cv-lab/configs/room_occupancy.toml
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

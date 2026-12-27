@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Model weights & debug outputs
+*.pt
+*.onnx
+*.engine
+tv_debug.jpg
+debug/
+
+# Local configs & secrets (keep *.example.* tracked)
+.env
+configs/*.toml
+!configs/*.example.toml
+configs/*.yaml
+!configs/*.example.yaml
+deploy/env
